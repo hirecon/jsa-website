@@ -588,6 +588,8 @@ summary::-webkit-details-marker{display:none}
       if (!r.ok) throw new Error(r.status);
       showEnd(path);
     }).catch(function () {
+      // The calendar still collects name and email, so never block a booking on the form save.
+      if (path === 'call') { showEnd('call'); return; }
       err.textContent = 'Something went wrong. Please try again.';
     }).then(function () { next.disabled = false; if (!form.hidden) render(); });
   });
