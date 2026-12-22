@@ -22,7 +22,9 @@ summary::-webkit-details-marker{display:none}
 .choice{display:flex;align-items:center;gap:12px;font-weight:700;padding:14px 16px;border:2px solid #111111;border-radius:10px;cursor:pointer}
 .choice input{width:20px;height:20px;margin:0;accent-color:#16C172;flex:0 0 20px}
 .choice:has(input:checked){background:#E8F9F0}
-.btn:disabled{opacity:.6;cursor:wait}</style>
+.btn:disabled{opacity:.6;cursor:wait}
+.show-mobile{display:none !important}
+@media (max-width: 640px){.hide-mobile{display:none !important}.show-mobile{display:block !important}}</style>
 </head>
 <body>
 
@@ -33,9 +35,9 @@ summary::-webkit-details-marker{display:none}
 <header style="border-bottom: 3px solid #111111; background: #FFFFFF;">
   <div style="max-width: 1120px; margin: 0 auto; padding: 12px 20px; min-height: 76px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;">
     <div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: 26px;">
-      <span>SEARCH<span style="color: rgb(22, 193, 114)"><i>MODE</i></span></span>
+      <a href="index.html" style="display: block; line-height: 0;"><img src="images/hire-conversion-logo.png" alt="Hire Conversion" width="300" height="38" style="display: block; height: 38px; width: auto; max-width: 100%;"></a>
     </div>
-    <button type="button" class="btn" data-open="call" style="background: #16C172; color: #111111; font-family: Raleway, Arial, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; padding: 12px 16px; border: 3px solid #111111; border-radius: 10px; cursor: pointer; letter-spacing: 0.04em;">BOOK A CALL</button>
+    <button type="button" class="btn hide-mobile" data-open="call" style="background: #16C172; color: #111111; font-family: Raleway, Arial, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2; padding: 12px 16px; border: 3px solid #111111; border-radius: 10px; cursor: pointer; letter-spacing: 0.04em;">BOOK A CALL</button>
   </div>
 </header>
 
