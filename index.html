@@ -416,7 +416,7 @@ summary::-webkit-details-marker{display:none}
       <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
 
       <div class="optin-progress" style="margin: 0 48px 20px 0;">
-        <p class="optin-stage" style="margin: 0 0 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #444444;">Part 1 of 2 · About your senior</p>
+        <p class="optin-stage" style="margin: 0 0 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #444444;">Part 1 of 3 · About your senior</p>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;" aria-hidden="true">
           <div class="optin-bar" style="height: 8px; border-radius: 4px; border: 2px solid #111111;"></div>
           <div class="optin-bar" style="height: 8px; border-radius: 4px; border: 2px solid #111111;"></div>
@@ -520,7 +520,7 @@ summary::-webkit-details-marker{display:none}
   function render() {
     for (var i = 0; i < steps.length; i++) steps[i].hidden = (i + 1 !== step);
     for (var j = 0; j < bars.length; j++) bars[j].style.background = (j < step) ? '#16C172' : '#FFFFFF';
-    $('.optin-stage').textContent = step <= 2 ? 'Part 1 of 2 · About your senior' : 'Part 2 of 2 · Where to reach you';
+    $('.optin-stage').textContent = ['Part 1 of 3 · About your senior', 'Part 2 of 3 · Job Search Status', 'Part 3 of 3 · Where to reach you'][step - 1];
     $('#optin-title').textContent = path === 'call' ? 'Book a call with James' : 'Get more info by email';
     $('.optin-contact-title').textContent = path === 'call' ? 'Where should James send the call details?' : 'Where should James send the info?';
     back.style.visibility = step > 1 ? 'visible' : 'hidden';
