@@ -92,6 +92,7 @@ summary::-webkit-details-marker{display:none}
 </div>
 
 <div id="optin" hidden style="position: fixed; inset: 0; z-index: 1000; background: rgba(17, 17, 17, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
+  <style>#optin select.field{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23111111' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px;cursor:pointer}</style>
   <div role="dialog" class="optin-panel" aria-modal="true" aria-labelledby="optin-title" style="position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; background: #FFFFFF; border: 3px solid #111111; border-radius: 24px; padding: clamp(24px, 5vw, 40px); box-sizing: border-box; font-family: Raleway, Arial, sans-serif; font-size: 18px; line-height: 1.5; color: #111111;">
     <button type="button" class="optin-close" aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="#111111" stroke-width="2.5" stroke-linecap="round"></path></svg>
@@ -104,8 +105,7 @@ summary::-webkit-details-marker{display:none}
 
       <div class="optin-progress" style="margin: 0 48px 20px 0;">
         <p class="optin-stage" style="margin: 0 0 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #444444;">Part 1 of 2 · About your senior</p>
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;" aria-hidden="true">
-          <div class="optin-bar" style="height: 8px; border-radius: 4px; border: 2px solid #111111;"></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;" aria-hidden="true">
           <div class="optin-bar" style="height: 8px; border-radius: 4px; border: 2px solid #111111;"></div>
           <div class="optin-bar" style="height: 8px; border-radius: 4px; border: 2px solid #111111;"></div>
           <div class="optin-bar" style="height: 8px; border-radius: 4px; border: 2px solid #111111;"></div>
@@ -116,11 +116,15 @@ summary::-webkit-details-marker{display:none}
         <h2 id="optin-title" style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; margin: 0;">Book a call with James</h2>
         <p style="margin: 0; color: #444444;">A few quick questions about your senior, so James knows where they stand.</p>
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="optin-college" style="font-weight: 700; font-size: 16px;">College name</label>
+          <label for="optin-college" style="font-weight: 700; font-size: 16px;">College Name</label>
           <input id="optin-college" class="field" name="college" type="text" required autocomplete="off" placeholder="e.g. Penn State">
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="optin-grad" style="font-weight: 700; font-size: 16px;">Graduation date</label>
+          <label for="optin-major" style="font-weight: 700; font-size: 16px;">Major</label>
+          <input id="optin-major" class="field" name="major" type="text" required autocomplete="off" placeholder="e.g. Marketing">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label for="optin-grad" style="font-weight: 700; font-size: 16px;">Graduation Date</label>
           <select id="optin-grad" class="field" name="grad" required>
             <option value="">Choose one</option>
             <option value="December 2026">December 2026</option>
@@ -132,34 +136,26 @@ summary::-webkit-details-marker{display:none}
         </div>
       </div>
 
-      <div data-step="2" hidden style="display: flex; flex-direction: column; gap: 18px;">
-        <h2 style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; margin: 0;">What is your senior majoring in?</h2>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="optin-major" style="font-weight: 700; font-size: 16px;">Major</label>
-          <input id="optin-major" class="field" name="major" type="text" required autocomplete="off" placeholder="e.g. Marketing">
-        </div>
-      </div>
-
-      <fieldset data-step="3" hidden style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
-        <legend style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; margin: 0 0 18px; padding: 0;">Where does their job search stand?</legend>
+      <fieldset data-step="2" hidden style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
+        <legend style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; margin: 0 0 18px; padding: 0;">What is the status of their job search?</legend>
         <label class="choice"><input type="radio" name="stage" value="Hasn't really started yet" required> <span>Hasn't really started yet</span></label>
         <label class="choice"><input type="radio" name="stage" value="Started applying, but it's not going well"> <span>Started applying, but it's not going well</span></label>
         <label class="choice"><input type="radio" name="stage" value="Starting to get some interviews"> <span>Starting to get some interviews</span></label>
         <label class="choice"><input type="radio" name="stage" value="I'm not really sure, they won't tell me!"> <span>I'm not really sure, they won't tell me!</span></label>
       </fieldset>
 
-      <div data-step="4" hidden style="display: flex; flex-direction: column; gap: 18px;">
+      <div data-step="3" hidden style="display: flex; flex-direction: column; gap: 18px;">
         <h2 class="optin-contact-title" style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; line-height: 1.15; font-weight: 700; margin: 0;">Where should James send the call details?</h2>
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="optin-parent" style="font-weight: 700; font-size: 16px;">Your name</label>
+          <label for="optin-parent" style="font-weight: 700; font-size: 16px;">Your Name</label>
           <input id="optin-parent" class="field" name="parent" type="text" required autocomplete="name">
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="optin-email" style="font-weight: 700; font-size: 16px;">Your email</label>
+          <label for="optin-email" style="font-weight: 700; font-size: 16px;">Your Email</label>
           <input id="optin-email" class="field" name="email" type="email" required autocomplete="email">
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="optin-student" style="font-weight: 700; font-size: 16px;">Your senior's first name</label>
+          <label for="optin-student" style="font-weight: 700; font-size: 16px;">Your Senior's First Name</label>
           <input id="optin-student" class="field" name="student" type="text" required autocomplete="off">
         </div>
         <p style="margin: 0; font-size: 15px; color: #444444;">We'll only use this to follow up about the Job Search Accelerator. See our <a href="privacy.html">Privacy Policy</a>.</p>
@@ -212,11 +208,11 @@ summary::-webkit-details-marker{display:none}
   function render() {
     for (var i = 0; i < steps.length; i++) steps[i].hidden = (i + 1 !== step);
     for (var j = 0; j < bars.length; j++) bars[j].style.background = (j < step) ? '#16C172' : '#FFFFFF';
-    $('.optin-stage').textContent = step <= 3 ? 'Part 1 of 2 · About your senior' : 'Part 2 of 2 · Where to reach you';
+    $('.optin-stage').textContent = step <= 2 ? 'Part 1 of 2 · About your senior' : 'Part 2 of 2 · Where to reach you';
     $('#optin-title').textContent = path === 'call' ? 'Book a call with James' : 'Get more info by email';
     $('.optin-contact-title').textContent = path === 'call' ? 'Where should James send the call details?' : 'Where should James send the info?';
     back.style.visibility = step > 1 ? 'visible' : 'hidden';
-    next.textContent = step < 4 ? 'Next' : (path === 'call' ? 'Book my call' : 'Send me the info');
+    next.textContent = step < 3 ? 'Next' : (path === 'call' ? 'Book my call' : 'Send me the info');
     err.textContent = '';
   }
 
@@ -296,7 +292,7 @@ summary::-webkit-details-marker{display:none}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!stepValid()) return;
-    if (step < 4) { step++; render(); var f = steps[step - 1].querySelector('input, select'); if (f) f.focus(); return; }
+    if (step < 3) { step++; render(); var f = steps[step - 1].querySelector('input, select'); if (f) f.focus(); return; }
     next.disabled = true; next.textContent = 'Sending...';
     send().then(function (r) {
       if (!r.ok) throw new Error(r.status);
