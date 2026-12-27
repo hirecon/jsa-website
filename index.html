@@ -29,6 +29,24 @@ summary::-webkit-details-marker{display:none}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Meta Pixel Code -->
+<script>
+(function () {
+  // Our Privacy Policy promises to honor Global Privacy Control: no pixel for those visitors.
+  if (navigator.globalPrivacyControl) return;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1997089375000194');
+  fbq('track', 'PageView');
+})();
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -520,6 +538,10 @@ summary::-webkit-details-marker{display:none}
   function $(sel) { return modal.querySelector(sel); }
   function all(sel, fn) { Array.prototype.forEach.call(modal.querySelectorAll(sel), fn); }
   function firstName() { return (form.elements.parent.value || '').trim().split(/\s+/)[0]; }
+  // Meta pixel events. fbq is not defined when the visitor's browser sends Global Privacy Control.
+  var leadTracked = false;
+  function track(ev) { if (window.fbq) window.fbq('track', ev); }
+  function trackLead() { if (!leadTracked) { leadTracked = true; track('Lead'); } }
 
   function render() {
     for (var i = 0; i < steps.length; i++) steps[i].hidden = (i + 1 !== step);
@@ -612,10 +634,11 @@ summary::-webkit-details-marker{display:none}
     next.disabled = true; next.textContent = 'Sending...';
     send().then(function (r) {
       if (!r.ok) throw new Error(r.status);
+      trackLead();
       showEnd(path);
     }).catch(function () {
       // The calendar still collects name and email, so never block a booking on the form save.
-      if (path === 'call') { showEnd('call'); return; }
+      if (path === 'call') { trackLead(); showEnd('call'); return; }
       err.textContent = 'Something went wrong. Please try again.';
     }).then(function () { next.disabled = false; if (!form.hidden) render(); });
   });
@@ -629,6 +652,9 @@ summary::-webkit-details-marker{display:none}
   all('.optin-close', function (el) { el.addEventListener('click', close); });
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  window.addEventListener('message', function (e) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') track('Schedule');
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) {
     b.addEventListener('click', function () { open(b.getAttribute('data-open')); });
   });
