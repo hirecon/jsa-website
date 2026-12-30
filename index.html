@@ -435,6 +435,7 @@ summary::-webkit-details-marker{display:none}
     <form name="optin" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="optin">
       <input type="hidden" name="path" value="info">
+      <input type="hidden" name="kit" value="">
       <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
 
       <div class="optin-progress" style="margin: 0 48px 20px 0;">
@@ -628,8 +629,15 @@ summary::-webkit-details-marker{display:none}
     if (!stepValid()) return;
     if (step < 3) { step++; render(); var f = steps[step - 1].querySelector('input, select'); if (f) f.focus(); return; }
     next.disabled = true; next.textContent = 'Sending...';
-    send().then(function (r) {
-      if (!r.ok) throw new Error(r.status);
+    var el = form.elements;
+    window.jsaKit({
+      firstName: firstName(), email: el.email.value.trim(), student: el.student.value.trim(),
+      college: el.college.value.trim(), major: el.major.value.trim(), grad: el.grad.value, stage: el.stage.value
+    }).then(function (kit) {
+      el.kit.value = kit;
+      return send().then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .catch(function (e) { if (kit !== 'sent') throw e; });
+    }).then(function () {
       trackLead();
       showEnd(path);
     }).catch(function () {
@@ -651,6 +659,32 @@ summary::-webkit-details-marker{display:none}
   });
 })();
 </script>
+<!-- KIT SIGNUPS: sends the signup to the Kit form. Labels on the left are the site's, names in fields[...] are Kit's. -->
+<script>
+window.jsaKit = (function () {
+  var ACTION = 'https://app.kit.com/forms/10406573/subscriptions';
+  var FIELDS = {
+    firstName: 'fields[first_name]',
+    email: 'email_address',
+    student: 'fields[job_title]',
+    college: 'fields[company_name]',
+    major: 'fields[job_type]',
+    grad: 'fields[linkedin]',
+    stage: 'fields[location]'
+  };
+  // Always resolves, to 'sent' or to a short reason, so a Kit problem never blocks a signup.
+  return function (values) {
+    var body = new FormData();
+    Object.keys(FIELDS).forEach(function (k) { if (values[k]) body.append(FIELDS[k], values[k]); });
+    var request = fetch(ACTION, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { return d.status === 'success' ? 'sent' : 'not added: ' + (d.status || 'rejected'); })
+      .catch(function (e) { return 'not added: ' + (e && e.message || 'error'); });
+    var timeout = new Promise(function (done) { setTimeout(function () { done('no answer from Kit'); }, 8000); });
+    return Promise.race([request, timeout]);
+  };
+})();
+</script>
 <!-- EXIT-INTENT POP-UP -->
 <div id="exitpop" hidden role="dialog" aria-modal="true" aria-labelledby="exitpop-title" style="position: fixed; inset: 0; z-index: 1001; background: rgba(17, 17, 17, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px;">
   <style>#exitpop[hidden]{display:none !important}#exitpop .field{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:14px 16px;border:2px solid #111111;border-radius:10px;background:#FFFFFF;color:#111111}#exitpop .field:focus{outline:3px solid #16C172;outline-offset:2px}@media (max-width: 640px){#exitpop .exitpop-panel{padding:40px 24px 28px !important}#exitpop h2{font-size:26px !important}}</style>
@@ -658,6 +692,7 @@ summary::-webkit-details-marker{display:none}
     <button type="button" class="exitpop-close" aria-label="Close" style="position: absolute; top: 16px; right: 18px; background: none; border: 0; font-size: 32px; line-height: 1; cursor: pointer; color: #111111; padding: 4px 8px;">&times;</button>
     <form name="guide" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display: flex; flex-direction: column; gap: 18px; margin: 0;">
       <input type="hidden" name="form-name" value="guide">
+      <input type="hidden" name="kit" value="">
       <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
       <h2 id="exitpop-title" style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; line-height: 1.15; font-weight: 700; margin: 0;">Not ready?</h2>
       <p style="margin: 0; font-size: 18px; line-height: 1.5;">Get more information and a guide to help your senior kickstart their job search today.</p>
@@ -728,9 +763,14 @@ summary::-webkit-details-marker{display:none}
     }
     err.textContent = '';
     send.disabled = true; send.textContent = 'Sending...';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
+    window.jsaKit({ firstName: form.elements.first_name.value.trim(), email: form.elements.email.value.trim() })
+      .then(function (kit) {
+        form.elements.kit.value = kit;
+        return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); })
+          .catch(function (e) { if (kit !== 'sent') throw e; });
+      })
+      .then(function () {
         set({ done: Date.now() });
         if (window.fbq) window.fbq('trackCustom', 'GuideSignup');
         var first = form.elements.first_name.value.trim();
