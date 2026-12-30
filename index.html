@@ -537,7 +537,7 @@ summary::-webkit-details-marker{display:none}
   // Meta pixel events. fbq is not defined when the visitor's browser sends Global Privacy Control.
   var leadTracked = false;
   function track(ev) { if (window.fbq) window.fbq('track', ev); }
-  function trackLead() { if (!leadTracked) { leadTracked = true; track('Lead'); } }
+  function trackLead() { if (!leadTracked) { leadTracked = true; track('CompleteRegistration'); } }
 
   function render() {
     for (var i = 0; i < steps.length; i++) steps[i].hidden = (i + 1 !== step);
